@@ -117,12 +117,14 @@ export const myRule: Rule = {
 | Package | Purpose |
 |:--------|:--------|
 | **@tileguard/core** | Framework contracts (this package) |
-| [`@tileguard/cli`](https://www.npmjs.com/package/@tileguard/cli) | CLI with 12 commands |
+| [`@tileguard/cli`](https://www.npmjs.com/package/@tileguard/cli) | CLI with 13 commands |
 | [`@tileguard/tile-rules`](https://www.npmjs.com/package/@tileguard/tile-rules) | 12 vector tile validation rules + 4 perf rules |
 | [`@tileguard/style-rules`](https://www.npmjs.com/package/@tileguard/style-rules) | 9 MapLibre style lint rules |
 | [`@tileguard/config`](https://www.npmjs.com/package/@tileguard/config) | Config file discovery + validation |
 | [`@tileguard/reporters`](https://www.npmjs.com/package/@tileguard/reporters) | Text, JSON, SARIF reporters + report engine |
 | [`@tileguard/analysis`](https://www.npmjs.com/package/@tileguard/analysis) | Tile comparison + regression detection |
+| [`@tileguard/shared`](https://www.npmjs.com/package/@tileguard/shared) | Utilities shared across packages |
+| [`@tileguard/inspector`](https://github.com/shreeharshshinde/tileguard/tree/main/packages/inspector) | Browser-based tile debugger |
 
 ---
 
