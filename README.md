@@ -95,7 +95,7 @@ export default config;
 
 | Rule | Catches |
 |:-----|:--------|
-| `tile/self-intersection` | Polygon rings that cross themselves |
+| `tile/self-intersection` | Polygon rings that cross themselves; line self-intersections only when `checkLines` is enabled |
 | `tile/winding-order` | Ring winding inconsistent with detected convention (MVT or OGC) |
 | `tile/hole-containment` | Hole rings outside their outer ring |
 | `tile/unclosed-ring` | Polygon rings where first ≠ last vertex |
@@ -262,7 +262,7 @@ git clone https://github.com/shreeharshshinde/tileguard.git
 cd tileguard
 pnpm install
 pnpm build
-pnpm test        # 1,848 tests across 9 packages
+pnpm test        # 1,791 tests across 8 packages
 ```
 
 The main extension point is writing rules. They're small (typically under 25 lines), isolated, and testable without the full engine. See [CONTRIBUTING.md](CONTRIBUTING.md).
