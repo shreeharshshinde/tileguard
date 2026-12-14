@@ -1,6 +1,6 @@
 # style/no-deprecated-ref
 
-> Severity: `error` · Since: v0.3.0 · Package: `@tileguard/style-rules`
+> Severity: `warning` · Since: v0.3.0 · Package: `@tileguard/style-rules`
 
 ## What it checks
 

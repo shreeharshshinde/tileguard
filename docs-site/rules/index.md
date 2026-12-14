@@ -37,10 +37,10 @@ These rules validate the geometric integrity of vector tile features.
 |:-----|:--------|:----------------|
 | [`tile/self-intersection`](/rules/tile/self-intersection) | error | Polygon edges that cross themselves: causes invalid topology and unpredictable fill rendering |
 | [`tile/unclosed-ring`](/rules/tile/unclosed-ring) | error | Polygon rings where the last vertex ≠ first vertex: produces open polygons |
-| [`tile/zero-area-ring`](/rules/tile/zero-area-ring) | warning | Degenerate polygon rings with zero or near-zero area: invisible but wasteful |
+| [`tile/zero-area-ring`](/rules/tile/zero-area-ring) | error | Degenerate polygon rings with zero or near-zero area: invisible but wasteful |
 | [`tile/winding-order`](/rules/tile/winding-order) | error | Rings wound in the wrong direction: convention-aware (auto-detects MVT vs OGC) |
 | [`tile/hole-containment`](/rules/tile/hole-containment) | error | Hole rings that extend outside their parent shell: multi-polygon aware |
-| [`tile/degenerate-geometry`](/rules/tile/degenerate-geometry) | warning | Lines with < 2 vertices or polygons with < 4 vertices: structurally invalid |
+| [`tile/degenerate-geometry`](/rules/tile/degenerate-geometry) | error | Lines with < 2 vertices or polygons with < 4 vertices: structurally invalid |
 | [`tile/coordinate-range`](/rules/tile/coordinate-range) | warning | Vertices outside the valid tile extent + buffer (buffer 256 by default) |
 
 ### Structural Rules
@@ -89,7 +89,7 @@ These rules validate MapLibre Style Specification JSON files.
 | [`style/layer-id-required`](/rules/style/layer-id-required) | error | Layers without an `id` field |
 | [`style/unique-layer-id`](/rules/style/unique-layer-id) | error | Duplicate layer IDs: causes rendering conflicts |
 | [`style/known-source`](/rules/style/known-source) | error | Layers referencing a source not declared in `sources` |
-| [`style/zoom-range`](/rules/style/zoom-range) | warning | `minzoom` greater than `maxzoom`: layer can never be visible |
+| [`style/zoom-range`](/rules/style/zoom-range) | error | `minzoom` greater than `maxzoom`: layer can never be visible |
 | [`style/no-deprecated-ref`](/rules/style/no-deprecated-ref) | warning | Usage of deprecated `ref` property: removed in modern MapLibre |
 
 ---
