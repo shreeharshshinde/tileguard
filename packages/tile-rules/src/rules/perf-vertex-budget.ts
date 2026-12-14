@@ -88,7 +88,7 @@ export const perfVertexBudgetRule: Rule<VertexBudgetOptions> = {
       'Feature and tile vertex counts must not exceed configured performance budgets.',
     defaultSeverity: 'warning',
     docsUrl: 'https://tileguard.dev/rules/perf/vertex-budget',
-    recommended: true,
+    recommended: false,
     since: '0.6.0',
   },
   artifactTypes: [VECTOR_TILE_ARTIFACT_TYPE],

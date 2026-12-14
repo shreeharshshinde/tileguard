@@ -66,7 +66,7 @@ export const perfTileSizeRule: Rule<TileSizeOptions> = {
       'Tile raw and compressed byte sizes must not exceed configured performance budgets.',
     defaultSeverity: 'warning',
     docsUrl: 'https://tileguard.dev/rules/perf/tile-size',
-    recommended: true,
+    recommended: false,
     since: '0.6.0',
   },
   artifactTypes: [VECTOR_TILE_ARTIFACT_TYPE],
