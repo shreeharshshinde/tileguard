@@ -125,7 +125,7 @@ const config: TileGuardConfig = {
 export default config;
 ```
 
-Without a config file, all 25 rules run at their default severities (performance rules are opt-in and require explicit thresholds).
+Without a config file, every recommended rule runs at its default severity. The four performance rules are off by default — enable them by setting explicit thresholds in your config.
 
 ---
 

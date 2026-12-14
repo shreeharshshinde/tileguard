@@ -246,6 +246,17 @@ Shows: CLI version, Node.js version, platform, and all `@tileguard/*` package ve
 
 ---
 
+### `tileguard help`
+
+Show help for a command, or list all commands when no argument is given.
+
+```bash
+tileguard help
+tileguard help check
+```
+
+---
+
 ## Global Options
 
 | Option | Description |
