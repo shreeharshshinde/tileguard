@@ -41,7 +41,7 @@ const DIFFERENTIATORS = [
 
 const PROOF_POINTS = [
   '16 tile rules · 9 style rules · MIT licensed',
-  '1,848 automated tests · CI validated',
+  '1,791 automated tests · CI validated',
   'Local analysis · no TileGuard cloud service required',
   'Tested against real-world vector tile fixtures',
 ];

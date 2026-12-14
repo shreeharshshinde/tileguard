@@ -796,7 +796,7 @@ layout: page
   <div class="tg-stat"><div class="num">4</div><div class="label">Perf Rules</div></div>
   <div class="tg-stat"><div class="num">9</div><div class="label">Style Rules</div></div>
   <div class="tg-stat"><div class="num">13</div><div class="label">CLI Commands</div></div>
-  <div class="tg-stat"><div class="num">1,848</div><div class="label">Tests Passing</div></div>
+  <div class="tg-stat"><div class="num">1,791</div><div class="label">Tests Passing</div></div>
 </div>
 
 <div class="tg-section">

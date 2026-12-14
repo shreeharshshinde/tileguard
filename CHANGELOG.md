@@ -15,7 +15,7 @@ TileGuard uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Highlights
 
-Self-intersection precision milestone: `tile/self-intersection` now achieves **100% precision at 100% recall** on both the 407-ring dual-oracle tuning corpus (EXP-003d) and an independent held-out set of 1,800 higher-zoom tiles (EXP-003e). **1,848 tests passing** across 9 packages.
+Self-intersection precision milestone: `tile/self-intersection` now achieves **100% precision at 100% recall** on both the 407-ring dual-oracle tuning corpus (EXP-003d) and an independent held-out set of 1,800 higher-zoom tiles (EXP-003e). **1,791 tests passing** across 8 packages.
 
 ### Fixed
 

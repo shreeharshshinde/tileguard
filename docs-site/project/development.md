@@ -26,7 +26,7 @@ cd packages/core && pnpm build
 ## Test
 
 ```bash
-# Run all tests (1,848 tests across 9 packages)
+# Run all tests (1,791 tests across 8 packages)
 pnpm test
 
 # Run tests for a specific package

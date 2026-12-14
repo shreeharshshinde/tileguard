@@ -4,7 +4,7 @@ TileGuard follows a dual-track strategy: internal **Phases** (engineering milest
 
 ## Current Status
 
-**v0.7.0** — Complete framework across 9 packages, Guard 6 precision milestone achieved (100% precision & recall, 0 false positives on held-out corpus), Pillar 1 performance rules, SARIF reporter, streaming JSONL, and `--stdin` support. 1,848 tests passing across 9 packages.
+**v0.7.0** — Complete framework across 9 packages, Guard 6 precision milestone achieved (100% precision & recall, 0 false positives on held-out corpus), Pillar 1 performance rules, SARIF reporter, streaming JSONL, and `--stdin` support. 1,791 tests passing across 8 packages.
 
 ## Release Timeline
 
