@@ -1,0 +1,86 @@
+name: Legacy Oracle
+
+# Reference-implementation cross-checks. The research corpus is frozen and the
+# current engine passed dual-oracle validation, so these jobs run nightly (and
+# on demand) instead of on every push/PR. This also keeps live, non-workspace
+# dependency installs (npm ci in legacy/js, pip install pytest) off the
+# per-push supply-chain surface.
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: legacy-oracle-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  legacy-js:
+    name: Legacy JavaScript oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # legacy/js has a committed package-lock.json; npm ci installs exactly it
+      # and fails on lockfile drift instead of resolving live versions.
+      - name: Install legacy dependencies
+        run: npm ci
+        working-directory: legacy/js
+
+      - name: Run legacy unit tests
+        run: npm test
+        working-directory: legacy/js
+
+      - name: Check style fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' style; do
+            node legacy/js/bin/tileguard.js style-lint "$style" --format json
+          done < <(find fixtures -name style.json -print0)
+
+      - name: Smoke-test render fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          for dir in fixtures/*/; do
+            if [[ -f "${dir}expected.png" ]]; then
+              node legacy/js/bin/tileguard.js render --fixture "$dir" --format json
+            fi
+          done
+
+  legacy-python:
+    name: Legacy Python oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # TODO: pin pytest to an exact version (ideally a hash-locked
+      # requirements file) to remove the last unpinned network install.
+      - name: Install test runner
+        run: python -m pip install pytest
+
+      - name: Run legacy unit tests
+        run: python -m pytest legacy/python/tests -v
+        env:
+          PYTHONPATH: legacy/python
