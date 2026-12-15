@@ -10,7 +10,14 @@ permissions:
   id-token: write
 
 jobs:
+  # Single source of truth: the same build/lint/test/fixture gates that every
+  # PR must pass must also pass before a tag publishes. Reuse, never duplicate.
+  ci:
+    name: Validate workspace
+    uses: ./.github/workflows/tile-quality.yml
+
   publish:
+    needs: ci
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,28 +29,17 @@ jobs:
 
       - uses: pnpm/action-setup@v4
 
+      # prepublishOnly rebuilds each package, so dev dependencies must be
+      # installed before publishing.
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build
-        run: pnpm build
-
-      - name: Lint
-        run: pnpm lint
-
-      - name: Test
-        run: pnpm test
-
+      # Single recursive publish: pnpm orders packages topologically and
+      # rewrites workspace:* dependencies to the released versions.
+      # --no-git-checks presumes the tag points at the HEAD being published;
+      # keep tag and release commit aligned when cutting a release.
       - name: Publish packages
-        run: |
-          pnpm -r --filter='@tileguard/core' publish --no-git-checks --access public
-          pnpm -r --filter='@tileguard/shared' publish --no-git-checks --access public
-          pnpm -r --filter='@tileguard/tile-rules' publish --no-git-checks --access public
-          pnpm -r --filter='@tileguard/style-rules' publish --no-git-checks --access public
-          pnpm -r --filter='@tileguard/reporters' publish --no-git-checks --access public
-          pnpm -r --filter='@tileguard/config' publish --no-git-checks --access public
-          pnpm -r --filter='@tileguard/analysis' publish --no-git-checks --access public
-          pnpm -r --filter='@tileguard/cli' publish --no-git-checks --access public
+        run: pnpm -r publish --no-git-checks --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
