@@ -46,3 +46,7 @@ TileGuard is a quality analysis tool that processes vector tile files (.pbf) and
 - CI runs dependency audits on every PR
 - HTML report output escapes all user-provided content
 - File paths are validated before processing
+
+The internal hardening ledger — verified-safe evidence and open
+prioritized work — lives in
+[`docs/security/HARDENING-CHECKLIST.md`](docs/security/HARDENING-CHECKLIST.md).
