@@ -283,6 +283,7 @@ export function CommandPalette({
 
   return (
     <div
+      role="dialog"
       className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[15vh]"
       aria-modal="true"
     >

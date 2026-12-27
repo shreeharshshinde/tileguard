@@ -93,6 +93,7 @@ export function ReturnHomeDialog({
   return (
     /* Backdrop */
     <div
+      role="dialog"
       className="fixed inset-0 z-50 flex items-center justify-center p-[var(--tg-space-lg)]"
       aria-modal="true"
     >
