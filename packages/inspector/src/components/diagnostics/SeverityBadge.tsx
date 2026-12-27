@@ -38,6 +38,7 @@ export function SeverityBadge({
   const meta = SEVERITY_META[severity];
   return (
     <span
+      role="img"
       className={`severity-badge ${meta.className}`}
       title={`${meta.label}${count !== undefined ? ` (${count})` : ''}`}
       aria-label={`${meta.label}${count !== undefined ? ` ${count}` : ''}`}

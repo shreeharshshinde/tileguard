@@ -98,6 +98,7 @@ export function EvidencePanel({ candidate }: EvidencePanelProps): JSX.Element {
                   className="flex items-start gap-2 rounded-md border border-[var(--tg-border)] bg-[var(--tg-bg-secondary)] px-2 py-1.5"
                 >
                   <span
+                    role="img"
                     className={
                       ev.confirms
                         ? 'mt-0.5 text-[var(--tg-success)]'
@@ -185,6 +186,7 @@ function SeverityDot({
   };
   return (
     <span
+      role="img"
       className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${colorMap[severity]}`}
       aria-label={severity}
     />

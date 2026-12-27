@@ -54,6 +54,7 @@ export function FeatureHeader({ feature }: FeatureHeaderProps): JSX.Element {
       <div className="feature-header__row feature-header__row--id">
         <span className="feature-header__label">Feature ID</span>
         <span
+          role="img"
           className="feature-header__id"
           aria-label={`Feature ID ${idLabel}`}
         >

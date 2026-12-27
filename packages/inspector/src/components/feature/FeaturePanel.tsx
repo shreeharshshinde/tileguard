@@ -39,6 +39,7 @@ export function FeaturePanel({ store }: FeaturePanelProps): JSX.Element {
   if (feature === null) {
     return (
       <div
+        role="region"
         className="feature-panel feature-panel--empty"
         aria-label="Feature Inspector panel"
       >
@@ -59,6 +60,7 @@ export function FeaturePanel({ store }: FeaturePanelProps): JSX.Element {
 
   return (
     <div
+      role="region"
       className="feature-panel"
       aria-label="Feature Inspector panel"
       aria-live="polite"

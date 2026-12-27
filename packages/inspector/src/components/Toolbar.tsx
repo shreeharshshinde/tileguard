@@ -75,6 +75,7 @@ export function Toolbar({
 
   return (
     <header
+      role="banner"
       className="flex h-[var(--tg-toolbar-height)] shrink-0 items-center gap-[var(--tg-space-md)] border-b border-[var(--tg-border)] bg-[var(--tg-bg-secondary)] px-[var(--tg-space-lg)]"
       aria-label="Inspector toolbar"
     >
@@ -138,7 +139,7 @@ export function Toolbar({
             className="absolute left-0 top-full z-50 mt-1 max-h-64 w-72 overflow-y-auto rounded-[var(--tg-border-radius)] border border-[var(--tg-border)] bg-[var(--tg-bg-secondary)] shadow-[var(--tg-shadow-md)]"
           >
             {searchResults.map((result, i) => (
-              <li key={i} aria-selected={false}>
+              <li key={i} role="option" aria-selected={false}>
                 <button
                   type="button"
                   className="w-full px-3 py-2 text-left hover:bg-[var(--tg-bg-hover)] focus:bg-[var(--tg-bg-hover)] focus:outline-none"

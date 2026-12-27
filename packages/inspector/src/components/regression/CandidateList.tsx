@@ -92,6 +92,7 @@ export function CandidateList({
           <li key={i}>
             <button
               type="button"
+              role="option"
               onClick={() => onSelect(i)}
               className={`flex w-full items-start gap-3 px-3 py-2.5 text-left transition-colors hover:bg-[var(--tg-bg-hover)] ${
                 isSelected ? 'bg-[var(--tg-bg-hover)]' : ''

@@ -67,6 +67,7 @@ export function TileHealthHeader({
 
   return (
     <header
+      role="banner"
       className="shrink-0 border-b border-[var(--tg-border)] bg-[var(--tg-bg-secondary)] px-[var(--tg-space-xl)] py-[var(--tg-space-md)]"
       aria-label="Tile health status"
     >

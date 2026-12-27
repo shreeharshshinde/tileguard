@@ -177,6 +177,7 @@ function Footer({
 
   return (
     <footer
+      role="contentinfo"
       className="flex h-[var(--tg-footer-height)] shrink-0 items-center gap-[var(--tg-space-sm)] border-t border-[var(--tg-border)] bg-[var(--tg-bg-secondary)] px-[var(--tg-space-lg)] text-xs text-[var(--tg-text-secondary)]"
       aria-label="Status bar"
     >
