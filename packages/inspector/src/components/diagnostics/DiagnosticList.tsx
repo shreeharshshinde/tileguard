@@ -112,7 +112,7 @@ export function DiagnosticList({
   }
 
   return (
-    <div className="diagnostic-list" role="list" aria-label="Diagnostics">
+    <ul className="diagnostic-list" aria-label="Diagnostics">
       <GroupSection
         groupId="error"
         label="Errors"
