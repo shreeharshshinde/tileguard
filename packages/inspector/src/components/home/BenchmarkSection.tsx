@@ -4,8 +4,22 @@
  * Showcases TileGuard's production benchmark results — throughput, latency,
  * and memory metrics across 3 real-world vector tile datasets.
  */
-import { motion, useInView, useMotionValue, useTransform, animate } from 'framer-motion';
-import { Activity, Cpu, Database, Gauge, MemoryStick, Zap, Trophy } from 'lucide-react';
+import {
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useTransform,
+} from 'framer-motion';
+import {
+  Activity,
+  Cpu,
+  Database,
+  Gauge,
+  MemoryStick,
+  Trophy,
+  Zap,
+} from 'lucide-react';
 import { useEffect, useRef } from 'react';
 
 // ---------------------------------------------------------------------------
@@ -16,9 +30,9 @@ const BENCHMARK_RESULTS = [
   {
     dataset: 'CARTO Streets',
     tiles: 100,
-    totalMs: 860.60,
+    totalMs: 860.6,
     avgMs: 8.61,
-    throughput: 116.20,
+    throughput: 116.2,
     diagnostics: 6785,
     fastest: true,
   },
@@ -42,7 +56,7 @@ const BENCHMARK_RESULTS = [
   },
 ];
 
-const MAX_THROUGHPUT = 116.20;
+const MAX_THROUGHPUT = 116.2;
 
 const HIGHLIGHTS = [
   {
@@ -84,7 +98,8 @@ const METHODOLOGY = [
   {
     icon: Cpu,
     title: 'JIT Warmup',
-    description: '5 discarded warm-up runs to eliminate V8 compilation overhead.',
+    description:
+      '5 discarded warm-up runs to eliminate V8 compilation overhead.',
   },
   {
     icon: Activity,
@@ -94,7 +109,8 @@ const METHODOLOGY = [
   {
     icon: Database,
     title: 'GC Sweep',
-    description: 'Double garbage collection before and after measurement loops.',
+    description:
+      'Double garbage collection before and after measurement loops.',
   },
 ];
 
@@ -166,7 +182,10 @@ export function BenchmarkSection(): JSX.Element {
       {/* Background glow */}
       <div
         className="pointer-events-none absolute left-1/2 top-1/3 -z-10 h-[700px] w-[1100px] -translate-x-1/2 -translate-y-1/2 opacity-[0.07] blur-[130px]"
-        style={{ background: 'radial-gradient(ellipse, var(--tg-accent), transparent 65%)' }}
+        style={{
+          background:
+            'radial-gradient(ellipse, var(--tg-accent), transparent 65%)',
+        }}
       />
 
       {/* Section heading */}
@@ -183,11 +202,14 @@ export function BenchmarkSection(): JSX.Element {
         <h2 className="text-4xl font-extrabold tracking-tight text-white md:text-5xl">
           Benchmarked on
           <br />
-          <span className="text-[var(--tg-text-muted)]">production tile data.</span>
+          <span className="text-[var(--tg-text-muted)]">
+            production tile data.
+          </span>
         </h2>
         <p className="mt-4 max-w-xl text-base text-[var(--tg-text-secondary)]">
-          Real throughput numbers from 3 production vector tile sources — no synthetic data.
-          Measured offline with JIT warmup, GC sweeps, and hard assertions.
+          Real throughput numbers from 3 production vector tile sources — no
+          synthetic data. Measured offline with JIT warmup, GC sweeps, and hard
+          assertions.
         </p>
       </motion.div>
 
@@ -198,34 +220,45 @@ export function BenchmarkSection(): JSX.Element {
         animate={inView ? 'show' : 'hidden'}
         className="mx-auto mb-16 grid max-w-5xl grid-cols-2 gap-4 md:grid-cols-4"
       >
-        {HIGHLIGHTS.map(({ icon: Icon, label, value, unit, prefix, description, color }) => (
-          <motion.div
-            key={label}
-            variants={fadeUp}
-            className="group relative flex flex-col overflow-hidden rounded-2xl bg-[#09090b] p-[1px] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_15px_30px_-10px_rgba(163,255,0,0.12)]"
-          >
-            <div className="absolute inset-0 z-0 bg-gradient-to-b from-white/10 to-transparent opacity-40 transition-opacity duration-500 group-hover:from-[var(--tg-accent)] group-hover:opacity-100" />
+        {HIGHLIGHTS.map(
+          ({ icon: Icon, label, value, unit, prefix, description, color }) => (
+            <motion.div
+              key={label}
+              variants={fadeUp}
+              className="group relative flex flex-col overflow-hidden rounded-2xl bg-[#09090b] p-[1px] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_15px_30px_-10px_rgba(163,255,0,0.12)]"
+            >
+              <div className="absolute inset-0 z-0 bg-gradient-to-b from-white/10 to-transparent opacity-40 transition-opacity duration-500 group-hover:from-[var(--tg-accent)] group-hover:opacity-100" />
 
-            <div className="relative z-10 flex h-full flex-col items-center justify-center gap-2 overflow-hidden rounded-[15px] bg-[#09090b] px-4 py-7 text-center shadow-[inset_0_1px_0px_rgba(255,255,255,0.05)]">
-              <div className="absolute -right-6 -top-6 z-0 h-20 w-20 rounded-full bg-[var(--tg-accent)] opacity-0 blur-[36px] transition-opacity duration-700 group-hover:opacity-10" />
+              <div className="relative z-10 flex h-full flex-col items-center justify-center gap-2 overflow-hidden rounded-[15px] bg-[#09090b] px-4 py-7 text-center shadow-[inset_0_1px_0px_rgba(255,255,255,0.05)]">
+                <div className="absolute -right-6 -top-6 z-0 h-20 w-20 rounded-full bg-[var(--tg-accent)] opacity-0 blur-[36px] transition-opacity duration-700 group-hover:opacity-10" />
 
-              <Icon
-                className={`relative z-10 mb-0.5 h-5 w-5 ${color} opacity-70 transition-opacity duration-500 group-hover:opacity-100`}
-                aria-hidden="true"
-              />
-              <p className={`relative z-10 text-3xl font-black tracking-tight text-white`}>
-                <AnimatedCount to={value} prefix={prefix} decimals={value % 1 !== 0 ? 1 : 0} inView={inView} />
-                <span className="ml-1 text-xs font-medium text-[var(--tg-text-muted)]">{unit}</span>
-              </p>
-              <p className="relative z-10 text-[10px] font-semibold uppercase tracking-widest text-[var(--tg-text-muted)]">
-                {label}
-              </p>
-              <p className="relative z-10 text-[10px] text-[var(--tg-text-muted)] opacity-60">
-                {description}
-              </p>
-            </div>
-          </motion.div>
-        ))}
+                <Icon
+                  className={`relative z-10 mb-0.5 h-5 w-5 ${color} opacity-70 transition-opacity duration-500 group-hover:opacity-100`}
+                  aria-hidden="true"
+                />
+                <p
+                  className={`relative z-10 text-3xl font-black tracking-tight text-white`}
+                >
+                  <AnimatedCount
+                    to={value}
+                    prefix={prefix}
+                    decimals={value % 1 !== 0 ? 1 : 0}
+                    inView={inView}
+                  />
+                  <span className="ml-1 text-xs font-medium text-[var(--tg-text-muted)]">
+                    {unit}
+                  </span>
+                </p>
+                <p className="relative z-10 text-[10px] font-semibold uppercase tracking-widest text-[var(--tg-text-muted)]">
+                  {label}
+                </p>
+                <p className="relative z-10 text-[10px] text-[var(--tg-text-muted)] opacity-60">
+                  {description}
+                </p>
+              </div>
+            </motion.div>
+          ),
+        )}
       </motion.div>
 
       {/* Results table card */}
@@ -242,10 +275,15 @@ export function BenchmarkSection(): JSX.Element {
           {/* Table header */}
           <div className="flex items-center gap-3 border-b border-white/[0.06] px-8 py-5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-black ring-1 ring-white/10">
-              <Activity className="h-4 w-4 text-[var(--tg-accent)]" aria-hidden="true" />
+              <Activity
+                className="h-4 w-4 text-[var(--tg-accent)]"
+                aria-hidden="true"
+              />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-white">Dataset Benchmark Results</h3>
+              <h3 className="text-sm font-bold text-white">
+                Dataset Benchmark Results
+              </h3>
               <p className="text-xs text-[var(--tg-text-muted)]">
                 100 tiles per dataset · Node.js v22 · NVMe SSD
               </p>
@@ -270,12 +308,16 @@ export function BenchmarkSection(): JSX.Element {
                   <tr
                     key={row.dataset}
                     className={`group transition-colors hover:bg-white/[0.025] ${
-                      i < BENCHMARK_RESULTS.length - 1 ? 'border-b border-white/[0.05]' : ''
+                      i < BENCHMARK_RESULTS.length - 1
+                        ? 'border-b border-white/[0.05]'
+                        : ''
                     }`}
                   >
                     <td className="px-8 py-4">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-white">{row.dataset}</span>
+                        <span className="text-sm font-semibold text-white">
+                          {row.dataset}
+                        </span>
                         {row.fastest && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-[var(--tg-accent)]/10 border border-[var(--tg-accent)]/20 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[var(--tg-accent)]">
                             <Trophy className="h-2.5 w-2.5" />
@@ -295,21 +337,35 @@ export function BenchmarkSection(): JSX.Element {
                     </td>
                     <td className="px-4 py-4 text-right">
                       <div className="flex flex-col items-end gap-1.5">
-                        <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-xs font-bold ${
-                          row.fastest
-                            ? 'bg-[var(--tg-accent)]/15 border border-[var(--tg-accent)]/30 text-[var(--tg-accent)]'
-                            : 'bg-white/5 border border-white/10 text-zinc-400'
-                        }`}>
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-xs font-bold ${
+                            row.fastest
+                              ? 'bg-[var(--tg-accent)]/15 border border-[var(--tg-accent)]/30 text-[var(--tg-accent)]'
+                              : 'bg-white/5 border border-white/10 text-zinc-400'
+                          }`}
+                        >
                           {row.throughput.toFixed(1)}
-                          <span className="text-[10px] font-normal opacity-70">t/s</span>
+                          <span className="text-[10px] font-normal opacity-70">
+                            t/s
+                          </span>
                         </span>
                         {/* Progress bar */}
                         <div className="w-20 h-1 rounded-full bg-white/5 overflow-hidden">
                           <motion.div
                             className={`h-full rounded-full ${row.fastest ? 'bg-[var(--tg-accent)]' : 'bg-zinc-600'}`}
                             initial={{ width: 0 }}
-                            animate={inView ? { width: `${(row.throughput / MAX_THROUGHPUT) * 100}%` } : {}}
-                            transition={{ duration: 1, delay: 0.3 + i * 0.1, ease: 'easeOut' }}
+                            animate={
+                              inView
+                                ? {
+                                    width: `${(row.throughput / MAX_THROUGHPUT) * 100}%`,
+                                  }
+                                : {}
+                            }
+                            transition={{
+                              duration: 1,
+                              delay: 0.3 + i * 0.1,
+                              ease: 'easeOut',
+                            }}
                           />
                         </div>
                       </div>
@@ -366,8 +422,8 @@ export function BenchmarkSection(): JSX.Element {
         transition={{ delay: 0.7, duration: 0.5 }}
         className="mx-auto mt-12 max-w-2xl text-center text-xs text-[var(--tg-text-muted)]"
       >
-        Measured on Node.js v22 with --expose-gc. Intel Core i7, 16 GB RAM, NVMe SSD. Results
-        represent pure validation overhead — no network I/O.
+        Measured on Node.js v22 with --expose-gc. Intel Core i7, 16 GB RAM, NVMe
+        SSD. Results represent pure validation overhead — no network I/O.
       </motion.p>
     </section>
   );

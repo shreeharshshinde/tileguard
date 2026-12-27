@@ -222,8 +222,6 @@ export class CanvasRenderer implements Renderer {
   private _showTileBounds: boolean;
   private _showBufferBounds: boolean;
   private _overlayOpacity: number;
-  private _selectionThickness: number;
-  private _hoverThickness: number;
 
   constructor(options: CanvasRendererOptions) {
     this._viewport = options.viewport;
@@ -302,7 +300,11 @@ export class CanvasRenderer implements Renderer {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
 
-  render(artifact: VectorTileArtifact, overlays: OverlayDescriptor[], activeLayer?: string | null): void {
+  render(
+    artifact: VectorTileArtifact,
+    overlays: OverlayDescriptor[],
+    activeLayer?: string | null,
+  ): void {
     const ctx = this._requireCtx();
     const vp = this._viewport;
 

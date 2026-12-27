@@ -67,7 +67,7 @@ class SelectionProducerImpl implements SelectionProducer {
   toOverlays(
     selection: FeatureRef,
     hover: FeatureRef,
-    artifact?: VectorTileArtifact,
+    _artifact?: VectorTileArtifact,
   ): OverlayDescriptor[] {
     const overlays: OverlayDescriptor[] = [];
 

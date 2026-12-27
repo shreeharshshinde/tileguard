@@ -25,7 +25,6 @@ import { getWorkspaceService } from '../../services/WorkspaceService.js';
 import { BenchmarkSection } from './BenchmarkSection.js';
 import { CapabilitiesSection } from './CapabilitiesSection.js';
 
-
 import { HomeFooter } from './HomeFooter.js';
 import { HomeHeader } from './HomeHeader.js';
 import { HowItWorksSection } from './HowItWorksSection.js';
@@ -311,7 +310,6 @@ function AnimatedTerminal() {
 
   return (
     <div ref={terminalRef} className="mx-auto mt-10 w-full max-w-4xl relative">
-
       {/* Outer ambient glow layers */}
       <div className="absolute -inset-[1px] rounded-3xl bg-gradient-to-br from-[var(--tg-accent)]/15 via-transparent to-blue-500/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100 blur-sm pointer-events-none" />
       <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 h-16 w-3/4 bg-[var(--tg-accent)]/10 blur-[40px] rounded-full pointer-events-none" />
@@ -329,12 +327,12 @@ function AnimatedTerminal() {
           hover:border-[var(--tg-accent)]/20
           hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.07),0_0_60px_rgba(163,255,0,0.07)]"
       >
-
         {/* Scanline overlay for CRT texture */}
         <div
           className="pointer-events-none absolute inset-0 z-20 opacity-[0.025]"
           style={{
-            backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.4) 2px, rgba(0,0,0,0.4) 4px)',
+            backgroundImage:
+              'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.4) 2px, rgba(0,0,0,0.4) 4px)',
           }}
         />
 
@@ -365,7 +363,13 @@ function AnimatedTerminal() {
 
           {/* Centered title with icon */}
           <div className="flex-1 flex items-center justify-center gap-2">
-            <svg className="h-3.5 w-3.5 text-[var(--tg-accent)] opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <svg
+              className="h-3.5 w-3.5 text-[var(--tg-accent)] opacity-70"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+            >
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             </svg>
             <span className="font-mono text-[11px] text-zinc-500 tracking-widest select-none">
@@ -376,10 +380,11 @@ function AnimatedTerminal() {
 
         {/* ── Terminal body ── */}
         <div className="relative z-30 p-6 md:p-8 font-mono text-[13px] leading-[1.8] text-zinc-300 overflow-x-auto text-left min-h-[380px]">
-
           {/* Command prompt */}
           <div className="flex items-baseline gap-1.5">
-            <span className="text-[var(--tg-accent)] drop-shadow-[0_0_6px_rgba(163,255,0,0.6)] select-none font-bold">❯</span>
+            <span className="text-[var(--tg-accent)] drop-shadow-[0_0_6px_rgba(163,255,0,0.6)] select-none font-bold">
+              ❯
+            </span>
             <span className="text-white/90">
               {/* command segments colored */}
               {typedCommand.length > 0 && (
@@ -389,7 +394,10 @@ function AnimatedTerminal() {
                   </span>
                   {typedCommand.length > 10 && (
                     <span className="text-sky-400/80">
-                      {typedCommand.slice(10, Math.min(typedCommand.length, 17))}
+                      {typedCommand.slice(
+                        10,
+                        Math.min(typedCommand.length, 17),
+                      )}
                     </span>
                   )}
                   {typedCommand.length > 17 && (
@@ -400,8 +408,10 @@ function AnimatedTerminal() {
                 </>
               )}
               {phase === 'typing' && (
-                <span className="inline-block w-[2px] h-[13px] ml-0.5 bg-[var(--tg-accent)] align-middle opacity-90 shadow-[0_0_6px_rgba(163,255,0,0.8)]"
-                  style={{ animation: 'pulse 1s ease-in-out infinite' }} />
+                <span
+                  className="inline-block w-[2px] h-[13px] ml-0.5 bg-[var(--tg-accent)] align-middle opacity-90 shadow-[0_0_6px_rgba(163,255,0,0.8)]"
+                  style={{ animation: 'pulse 1s ease-in-out infinite' }}
+                />
               )}
             </span>
           </div>
@@ -409,75 +419,115 @@ function AnimatedTerminal() {
           {/* Output */}
           {phase !== 'typing' && (
             <div className="mt-4 space-y-0">
-
               {line(0, <div className="h-0.5" />)}
 
               {/* Source file header */}
-              {line(0.05, (
+              {line(
+                0.05,
                 <div className="text-zinc-100 font-semibold tracking-tight">
                   ./tiles/z14/8741/5476.pbf
-                </div>
-              ))}
+                </div>,
+              )}
 
               {/* ── Error 1 ── */}
-              {line(0.14, (
+              {line(
+                0.14,
                 <div className="mt-2.5 flex items-center gap-2">
-                  <span className="text-red-400 drop-shadow-[0_0_4px_rgba(248,113,113,0.6)] font-bold">✗</span>
-                  <span className="text-red-400 font-semibold tracking-tight">tile/self-intersection</span>
-                </div>
-              ))}
-              {line(0.22, (
+                  <span className="text-red-400 drop-shadow-[0_0_4px_rgba(248,113,113,0.6)] font-bold">
+                    ✗
+                  </span>
+                  <span className="text-red-400 font-semibold tracking-tight">
+                    tile/self-intersection
+                  </span>
+                </div>,
+              )}
+              {line(
+                0.22,
                 <div className="pl-5 text-zinc-400">
-                  Geometry in layer <span className="text-amber-300/80">"landuse"</span> has intersecting segments.
-                </div>
-              ))}
-              {line(0.28, (
+                  Geometry in layer{' '}
+                  <span className="text-amber-300/80">"landuse"</span> has
+                  intersecting segments.
+                </div>,
+              )}
+              {line(
+                0.28,
                 <div className="pl-5 text-zinc-600 text-[11.5px]">
-                  at ./tiles/z14/8741/5476.pbf → layer: <span className="text-zinc-500">landuse</span>, feature: <span className="text-zinc-500">42</span>, part: <span className="text-zinc-500">0</span>
-                </div>
-              ))}
-              {line(0.33, (
+                  at ./tiles/z14/8741/5476.pbf → layer:{' '}
+                  <span className="text-zinc-500">landuse</span>, feature:{' '}
+                  <span className="text-zinc-500">42</span>, part:{' '}
+                  <span className="text-zinc-500">0</span>
+                </div>,
+              )}
+              {line(
+                0.33,
                 <div className="pl-5 text-cyan-500/70 text-[11.5px]">
                   ℹ Simplify or repair this geometry before serving.
-                </div>
-              ))}
+                </div>,
+              )}
 
               {/* ── Warning 1 ── */}
-              {line(0.43, (
+              {line(
+                0.43,
                 <div className="mt-2.5 flex items-center gap-2">
-                  <span className="text-amber-400 drop-shadow-[0_0_4px_rgba(251,191,36,0.5)] font-bold">⚠</span>
-                  <span className="text-amber-400 font-semibold tracking-tight">tile/winding-order</span>
-                </div>
-              ))}
-              {line(0.51, (
+                  <span className="text-amber-400 drop-shadow-[0_0_4px_rgba(251,191,36,0.5)] font-bold">
+                    ⚠
+                  </span>
+                  <span className="text-amber-400 font-semibold tracking-tight">
+                    tile/winding-order
+                  </span>
+                </div>,
+              )}
+              {line(
+                0.51,
                 <div className="pl-5 text-zinc-400">
-                  Exterior ring in <span className="text-amber-300/80">"buildings"</span> has clockwise winding (expected CCW).
-                </div>
-              ))}
-              {line(0.57, (
+                  Exterior ring in{' '}
+                  <span className="text-amber-300/80">"buildings"</span> has
+                  clockwise winding (expected CCW).
+                </div>,
+              )}
+              {line(
+                0.57,
                 <div className="pl-5 text-zinc-600 text-[11.5px]">
-                  at ./tiles/z14/8741/5476.pbf → layer: <span className="text-zinc-500">buildings</span>, feature: <span className="text-zinc-500">17</span>
-                </div>
-              ))}
+                  at ./tiles/z14/8741/5476.pbf → layer:{' '}
+                  <span className="text-zinc-500">buildings</span>, feature:{' '}
+                  <span className="text-zinc-500">17</span>
+                </div>,
+              )}
 
               {/* ── Passing rules ── */}
-              {line(0.66, (
+              {line(
+                0.66,
                 <div className="mt-2.5 space-y-0.5">
-                  {['tile/required-layers', 'tile/coordinate-range', 'tile/hole-containment', 'tile/no-empty'].map((rule) => (
-                    <div key={rule} className="flex items-center gap-2 text-zinc-600">
-                      <span className="text-green-500/80 drop-shadow-[0_0_3px_rgba(34,197,94,0.4)]">✓</span>
+                  {[
+                    'tile/required-layers',
+                    'tile/coordinate-range',
+                    'tile/hole-containment',
+                    'tile/no-empty',
+                  ].map((rule) => (
+                    <div
+                      key={rule}
+                      className="flex items-center gap-2 text-zinc-600"
+                    >
+                      <span className="text-green-500/80 drop-shadow-[0_0_3px_rgba(34,197,94,0.4)]">
+                        ✓
+                      </span>
                       <span>{rule}</span>
                     </div>
                   ))}
-                </div>
-              ))}
+                </div>,
+              )}
 
               {/* ── Verdict ── */}
-              {line(0.82, (
+              {line(
+                0.82,
                 <div className="mt-4 pt-3.5 border-t border-white/[0.07]">
                   <div className="flex items-center gap-2">
-                    <span className="text-red-500 font-bold drop-shadow-[0_0_5px_rgba(239,68,68,0.5)]">✗</span>
-                    <span className="text-red-400 font-bold tracking-wide">FAILED</span>
+                    <span className="text-red-500 font-bold drop-shadow-[0_0_5px_rgba(239,68,68,0.5)]">
+                      ✗
+                    </span>
+                    <span className="text-red-400 font-bold tracking-wide">
+                      FAILED
+                    </span>
                   </div>
                   <div className="mt-0.5 text-[11.5px] text-zinc-600">
                     <span className="text-red-400/80">1 error</span>
@@ -486,9 +536,8 @@ function AnimatedTerminal() {
                     {' in 1 source '}
                     <span className="text-zinc-700">(34ms)</span>
                   </div>
-                </div>
-              ))}
-
+                </div>,
+              )}
             </div>
           )}
         </div>
@@ -497,10 +546,9 @@ function AnimatedTerminal() {
   );
 }
 
-
 export function HomePage({
   onFileSelected,
-  onComparisonSelected,
+  onComparisonSelected: _onComparisonSelected,
 }: HomePageProps): JSX.Element {
   const galleryRef = useRef<HTMLElement>(null);
 
@@ -617,8 +665,6 @@ export function HomePage({
             onOpenDemo={scrollToGallery}
           />
         </div>
-
-
 
         {/* Capabilities Conveyor Belt (Full Width) */}
         <motion.div

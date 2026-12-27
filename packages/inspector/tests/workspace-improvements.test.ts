@@ -28,7 +28,6 @@ import {
 // localStorage mock (matches pattern in workspace-service.test.ts)
 // ---------------------------------------------------------------------------
 
-// biome-ignore lint/suspicious/noExplicitAny: test-only
 type AnyGlobal = any;
 
 const STORAGE_KEY = 'tileguard:inspector:workspace:v1';

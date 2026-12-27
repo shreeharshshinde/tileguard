@@ -123,7 +123,7 @@ interface DemoCardProps {
 
 function DemoCard({
   dataset,
-  index,
+  index: _index,
   onLoad,
   loading,
   anyLoading,

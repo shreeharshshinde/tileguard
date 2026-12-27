@@ -41,7 +41,10 @@ function TileDropZone({
 }): JSX.Element {
   const { getRootProps, getInputProps, isDragActive, isDragReject } =
     useDropzone({
-      accept: { 'application/octet-stream': ['.pbf', '.mvt'], 'application/x-protobuf': ['.pbf', '.mvt'] },
+      accept: {
+        'application/octet-stream': ['.pbf', '.mvt'],
+        'application/x-protobuf': ['.pbf', '.mvt'],
+      },
       maxFiles: 1,
       onDropAccepted: (files) => {
         const f = files[0];
@@ -239,11 +242,19 @@ export function QuickActions({
           {secondaryCard(
             <div className="relative">
               <BookOpen className="h-6 w-6" aria-hidden="true" />
-              <ExternalLink className="absolute -right-1 -top-1 h-3 w-3 opacity-60" aria-hidden="true" />
+              <ExternalLink
+                className="absolute -right-1 -top-1 h-3 w-3 opacity-60"
+                aria-hidden="true"
+              />
             </div>,
             'View Docs',
             'Quick-start guide & rule reference',
-            () => window.open('https://docs-tileguard.vercel.app', '_blank', 'noopener,noreferrer'),
+            () =>
+              window.open(
+                'https://docs-tileguard.vercel.app',
+                '_blank',
+                'noopener,noreferrer',
+              ),
             'Open TileGuard documentation',
             'md:col-span-2 lg:col-span-1 lg:row-span-1',
           )}

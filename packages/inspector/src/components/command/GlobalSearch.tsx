@@ -84,7 +84,7 @@ export function GlobalSearch({
   onClose,
   onNavigate,
 }: GlobalSearchProps): JSX.Element | null {
-  const { store, inspector } = useInspectorContext();
+  const { store } = useInspectorContext();
   const actions = useInvestigationActions();
   const [query, setQuery] = useState('');
 

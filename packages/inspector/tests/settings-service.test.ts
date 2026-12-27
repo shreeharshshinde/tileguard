@@ -219,7 +219,6 @@ describe('SettingsService', () => {
     // Install a mock localStorage
     const mockStorage = makeLocalStorageMock();
     const originalWindow = globalThis.window;
-    // biome-ignore lint/suspicious/noExplicitAny: test-only window stub
     (globalThis as any).window = { localStorage: mockStorage };
 
     resetSettingsServiceInstance();
@@ -232,16 +231,13 @@ describe('SettingsService', () => {
     expect(parsed.showVertices).toBe(true);
 
     // Restore
-    // biome-ignore lint/suspicious/noExplicitAny: test-only window restore
     (globalThis as any).window = originalWindow;
     resetSettingsServiceInstance();
   });
 
   it('persists settings to localStorage on resetSettings', () => {
     const mockStorage = makeLocalStorageMock();
-    // biome-ignore lint/suspicious/noExplicitAny: test-only window stub
     const originalWindow = (globalThis as any).window;
-    // biome-ignore lint/suspicious/noExplicitAny: test-only window stub
     (globalThis as any).window = { localStorage: mockStorage };
 
     resetSettingsServiceInstance();
@@ -254,7 +250,6 @@ describe('SettingsService', () => {
     const parsed = JSON.parse(stored!);
     expect(parsed.showVertices).toBe(DEFAULT_SETTINGS.showVertices);
 
-    // biome-ignore lint/suspicious/noExplicitAny: test-only window restore
     (globalThis as any).window = originalWindow;
     resetSettingsServiceInstance();
   });
@@ -266,9 +261,7 @@ describe('SettingsService', () => {
       'tileguard:inspector:settings:v1',
       JSON.stringify({ showVertices: true, overlayOpacity: 0.5 }),
     );
-    // biome-ignore lint/suspicious/noExplicitAny: test-only window stub
     const originalWindow = (globalThis as any).window;
-    // biome-ignore lint/suspicious/noExplicitAny: test-only window stub
     (globalThis as any).window = { localStorage: mockStorage };
 
     resetSettingsServiceInstance();
@@ -280,7 +273,6 @@ describe('SettingsService', () => {
     // Un-persisted fields should fall back to defaults
     expect(settings.antiAliasing).toBe(DEFAULT_SETTINGS.antiAliasing);
 
-    // biome-ignore lint/suspicious/noExplicitAny: test-only window restore
     (globalThis as any).window = originalWindow;
     resetSettingsServiceInstance();
   });
@@ -293,9 +285,7 @@ describe('SettingsService', () => {
       'tileguard:inspector:settings:v1',
       '{ this is : not valid json',
     );
-    // biome-ignore lint/suspicious/noExplicitAny: test-only window stub
     const originalWindow = (globalThis as any).window;
-    // biome-ignore lint/suspicious/noExplicitAny: test-only window stub
     (globalThis as any).window = { localStorage: mockStorage };
 
     resetSettingsServiceInstance();
@@ -303,7 +293,6 @@ describe('SettingsService', () => {
 
     expect(service.getSettings()).toEqual(DEFAULT_SETTINGS);
 
-    // biome-ignore lint/suspicious/noExplicitAny: test-only window restore
     (globalThis as any).window = originalWindow;
     resetSettingsServiceInstance();
   });
@@ -311,9 +300,7 @@ describe('SettingsService', () => {
   it('falls back to defaults when localStorage contains an empty object', () => {
     const mockStorage = makeLocalStorageMock();
     mockStorage.setItem('tileguard:inspector:settings:v1', '{}');
-    // biome-ignore lint/suspicious/noExplicitAny: test-only window stub
     const originalWindow = (globalThis as any).window;
-    // biome-ignore lint/suspicious/noExplicitAny: test-only window stub
     (globalThis as any).window = { localStorage: mockStorage };
 
     resetSettingsServiceInstance();
@@ -322,7 +309,6 @@ describe('SettingsService', () => {
     // All keys should resolve to their defaults
     expect(service.getSettings()).toEqual(DEFAULT_SETTINGS);
 
-    // biome-ignore lint/suspicious/noExplicitAny: test-only window restore
     (globalThis as any).window = originalWindow;
     resetSettingsServiceInstance();
   });
@@ -333,9 +319,7 @@ describe('SettingsService', () => {
       'tileguard:inspector:settings:v1',
       JSON.stringify({ overlayOpacity: 5, selectionThickness: -2 }),
     );
-    // biome-ignore lint/suspicious/noExplicitAny: test-only window stub
     const originalWindow = (globalThis as any).window;
-    // biome-ignore lint/suspicious/noExplicitAny: test-only window stub
     (globalThis as any).window = { localStorage: mockStorage };
 
     resetSettingsServiceInstance();
@@ -344,7 +328,6 @@ describe('SettingsService', () => {
     expect(service.getSettings().overlayOpacity).toBe(1);
     expect(service.getSettings().selectionThickness).toBe(1);
 
-    // biome-ignore lint/suspicious/noExplicitAny: test-only window restore
     (globalThis as any).window = originalWindow;
     resetSettingsServiceInstance();
   });
@@ -355,9 +338,7 @@ describe('SettingsService', () => {
       'tileguard:inspector:settings:v1',
       JSON.stringify({ unknownKey: 'surprise', showVertices: true }),
     );
-    // biome-ignore lint/suspicious/noExplicitAny: test-only window stub
     const originalWindow = (globalThis as any).window;
-    // biome-ignore lint/suspicious/noExplicitAny: test-only window stub
     (globalThis as any).window = { localStorage: mockStorage };
 
     resetSettingsServiceInstance();
@@ -368,7 +349,6 @@ describe('SettingsService', () => {
     // Known keys should be present
     expect('showTileBounds' in settings).toBe(true);
 
-    // biome-ignore lint/suspicious/noExplicitAny: test-only window restore
     (globalThis as any).window = originalWindow;
     resetSettingsServiceInstance();
   });

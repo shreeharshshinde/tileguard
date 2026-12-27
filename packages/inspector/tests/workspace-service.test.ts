@@ -39,7 +39,6 @@ function makeLocalStorageMock(
   };
 }
 
-// biome-ignore lint/suspicious/noExplicitAny: test-only window replacement
 type AnyGlobal = any;
 
 function withMockStorage<T>(mock: Storage, fn: () => T): T {

@@ -145,7 +145,7 @@ interface SelectionHistoryProps {
 
 function SelectionHistory({
   store,
-  inspector,
+  inspector: _inspector,
 }: SelectionHistoryProps): JSX.Element {
   const feature = useSelectedFeature(store);
 

@@ -95,7 +95,7 @@ interface SelectionInfoProps {
 
 function SelectionInfo({
   store,
-  inspector,
+  inspector: _inspector,
 }: SelectionInfoProps): JSX.Element | null {
   const feature = useSelectedFeature(store);
 

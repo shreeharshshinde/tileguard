@@ -60,7 +60,7 @@ const PAGE_LABELS: Record<WorkspacePage, string> = {
 
 export function InvestigationBreadcrumb({
   activePage,
-  onNavigate,
+  onNavigate: _onNavigate,
   onGoHome,
 }: InvestigationBreadcrumbProps): JSX.Element {
   const state = useInvestigationState();

@@ -22,7 +22,7 @@ export function buildReportInputs(
   comparison: TileComparison,
   regression: RegressionAnalysis,
 ): ReportInputs {
-  const { summary, diagnostics, statistics, features } = comparison;
+  const { summary, diagnostics, statistics, features: _features } = comparison;
 
   const comparisonInput: ComparisonInput = {
     sourceTile: comparison.snapshotA.filePath,
