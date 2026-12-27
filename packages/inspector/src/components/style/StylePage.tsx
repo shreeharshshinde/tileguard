@@ -394,7 +394,7 @@ export function StylePage({
     (e: React.DragEvent) => {
       e.preventDefault();
       const file = e.dataTransfer.files[0];
-      if (file) void loadFile(file);
+      if (file) loadFile(file);
     },
     [loadFile],
   );
@@ -452,7 +452,7 @@ export function StylePage({
         className="hidden"
         onChange={(e) => {
           const f = e.target.files?.[0];
-          if (f) void loadFile(f);
+          if (f) loadFile(f);
         }}
         aria-label="Select style file"
       />

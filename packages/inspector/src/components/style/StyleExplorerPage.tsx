@@ -61,7 +61,7 @@ export function StyleExplorerPage(): JSX.Element {
     (e: React.DragEvent) => {
       e.preventDefault();
       const file = e.dataTransfer.files[0];
-      if (file) void handleFileLoad(file);
+      if (file) handleFileLoad(file);
     },
     [handleFileLoad],
   );
@@ -73,7 +73,7 @@ export function StyleExplorerPage(): JSX.Element {
   const handleFileInput = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const file = e.target.files?.[0];
-      if (file) void handleFileLoad(file);
+      if (file) handleFileLoad(file);
     },
     [handleFileLoad],
   );

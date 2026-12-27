@@ -134,7 +134,7 @@ export function DemoCatalog({
             dataset={dataset}
             isLoading={loadingId === dataset.id}
             onLoad={(d) => {
-              void handleLoad(d);
+              handleLoad(d);
             }}
           />
         ))}

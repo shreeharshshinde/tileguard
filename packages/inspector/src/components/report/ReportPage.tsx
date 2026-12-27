@@ -108,7 +108,7 @@ export function ReportPage({
   // ── Copy ──────────────────────────────────────────────────────────────────
   const handleCopy = useCallback(() => {
     if (!content) return;
-    void navigator.clipboard.writeText(content).then(() => {
+    navigator.clipboard.writeText(content).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     });

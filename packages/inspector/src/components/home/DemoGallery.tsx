@@ -363,7 +363,7 @@ export function DemoGallery({
                 key={ds.id}
                 dataset={ds}
                 index={i}
-                onLoad={(d) => void handleLoad(d)}
+                onLoad={(d) => handleLoad(d)}
                 loading={loadingId === ds.id}
                 anyLoading={loadingId !== null}
               />

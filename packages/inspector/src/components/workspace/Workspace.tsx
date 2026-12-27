@@ -219,7 +219,7 @@ export function Workspace({
 
   useEffect(() => {
     if (initialComparisonA !== undefined && initialComparisonB !== undefined) {
-      void (async () => {
+      const loadBoth = async () => {
         const [snapA, snapB] = await Promise.all([
           captureSnapshot(initialComparisonA),
           captureSnapshot(initialComparisonB),
@@ -230,7 +230,8 @@ export function Workspace({
         setSnapshotB(snapB);
         setActiveTabRaw('compare');
         updateLayout({ activeTab: 'compare' });
-      })();
+      };
+      loadBoth();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
@@ -370,7 +371,7 @@ export function Workspace({
         if (!cancelled) setPendingFile(null);
       }
     };
-    void run();
+    run();
     return () => {
       cancelled = true;
     };
@@ -691,10 +692,10 @@ export function Workspace({
                       isComparing={isComparing}
                       canCompare={snapshotA !== null && snapshotB !== null}
                       onFileSelectedA={(f) => {
-                        void handleFileSelectedA(f);
+                        handleFileSelectedA(f);
                       }}
                       onFileSelectedB={(f) => {
-                        void handleFileSelectedB(f);
+                        handleFileSelectedB(f);
                       }}
                       onRunComparison={handleRunComparison}
                     />

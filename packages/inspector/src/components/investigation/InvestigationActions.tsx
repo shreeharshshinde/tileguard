@@ -168,7 +168,7 @@ export function buildDiagnosticActions(options: {
     icon: Copy,
     variant: 'subtle',
     action: () => {
-      void navigator.clipboard.writeText(options.ruleId);
+      navigator.clipboard.writeText(options.ruleId);
     },
   });
 
@@ -221,7 +221,7 @@ export function buildFeatureActions(options: {
     icon: Clipboard,
     variant: 'subtle',
     action: () => {
-      void navigator.clipboard.writeText(
+      navigator.clipboard.writeText(
         JSON.stringify(options.feature.properties, null, 2),
       );
     },

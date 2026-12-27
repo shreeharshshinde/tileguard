@@ -61,7 +61,7 @@ function _RecentRail({
 
   const handleClick = (filePath: string, e: React.MouseEvent) => {
     if (e.ctrlKey || e.metaKey) {
-      void navigator.clipboard.writeText(filePath).then(() => {
+      navigator.clipboard.writeText(filePath).then(() => {
         toast.success('Path copied', { description: filePath, duration: 2500 });
       });
       return;

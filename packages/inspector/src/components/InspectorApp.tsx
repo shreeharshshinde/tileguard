@@ -479,7 +479,7 @@ function _Workspace(): JSX.Element {
       }
     };
 
-    void run();
+    run();
     return () => {
       cancelled = true;
     };
@@ -615,10 +615,10 @@ function _Workspace(): JSX.Element {
               filePathB={filePathB}
               isComparing={isComparing}
               onFileSelectedA={(f) => {
-                void handleFileSelectedA(f);
+                handleFileSelectedA(f);
               }}
               onFileSelectedB={(f) => {
-                void handleFileSelectedB(f);
+                handleFileSelectedB(f);
               }}
               onRunComparison={handleRunComparison}
             />

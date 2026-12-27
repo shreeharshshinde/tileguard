@@ -54,7 +54,7 @@ function SessionRow({
   const handleClick = (e: React.MouseEvent) => {
     // Ctrl+click / Meta+click copies the full path to clipboard
     if (e.ctrlKey || e.metaKey) {
-      void navigator.clipboard.writeText(filePath).then(() => {
+      navigator.clipboard.writeText(filePath).then(() => {
         toast.success('Path copied', { description: filePath, duration: 2500 });
       });
       return;
