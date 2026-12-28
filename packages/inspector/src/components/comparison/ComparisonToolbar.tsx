@@ -94,11 +94,8 @@ export function ComparisonToolbar({
       <span className="h-4 w-px bg-[var(--tg-border)]" aria-hidden="true" />
 
       {/* Filter buttons */}
-      <div
-        className="flex items-center gap-1"
-        role="group"
-        aria-label="Filter changes by kind"
-      >
+      <fieldset className="flex items-center gap-1 border-0 p-0 m-0">
+        <legend className="sr-only">Filter changes by kind</legend>
         {FILTER_LABELS.map(({ id, label, color }) => (
           <button
             key={id}
@@ -113,7 +110,7 @@ export function ComparisonToolbar({
             {label}
           </button>
         ))}
-      </div>
+      </fieldset>
 
       {/* Spacer */}
       <span className="flex-1" aria-hidden="true" />

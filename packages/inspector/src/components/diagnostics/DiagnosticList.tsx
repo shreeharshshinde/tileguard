@@ -143,6 +143,6 @@ export function DiagnosticList({
         onSelect={onSelectDiagnostic}
         onToggle={onToggleGroup}
       />
-    </div>
+    </ul>
   );
 }

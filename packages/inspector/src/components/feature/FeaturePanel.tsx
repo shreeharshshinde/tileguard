@@ -69,14 +69,14 @@ export function FeaturePanel({ store }: FeaturePanelProps): JSX.Element {
         <FeatureHeader feature={feature} />
       </div>
 
-      <div className="feature-panel__divider" role="separator" />
+      <hr className="feature-panel__divider" />
 
       <div className="feature-panel__section">
         <div className="feature-panel__section-title">Properties</div>
         <PropertyTable properties={feature.properties} />
       </div>
 
-      <div className="feature-panel__divider" role="separator" />
+      <hr className="feature-panel__divider" />
 
       <div className="feature-panel__section">
         <div className="feature-panel__section-title">Geometry</div>
