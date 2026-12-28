@@ -46,18 +46,16 @@ export function DiagnosticChart({
   ];
 
   return (
-    <div
+    <ul
       className="diagnostic-chart"
-      role="list"
       aria-label="Diagnostic severity chart"
     >
       {bars.map((bar) => {
         const pct = total > 0 ? (bar.value / total) * 100 : 0;
         return (
-          <div
+          <li
             key={bar.label}
             className="diagnostic-chart__row"
-            role="listitem"
             aria-label={`${bar.label}: ${bar.value}`}
           >
             <span className="diagnostic-chart__icon" aria-hidden="true">
@@ -73,9 +71,9 @@ export function DiagnosticChart({
             <span className="diagnostic-chart__count">
               {bar.value.toLocaleString()}
             </span>
-          </div>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }
