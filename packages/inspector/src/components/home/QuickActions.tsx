@@ -108,7 +108,7 @@ function TileDropZone({
         onDragOver={onDragOver}
         onDrop={onDrop}
         tabIndex={tabIndex}
-        role={role}
+        role="button"
         {...rest}
         className="group relative flex h-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-3xl bg-[#09090b] p-[1px] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_40px_-15px_rgba(163,255,0,0.15)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--tg-accent)]"
         aria-label="Load a vector tile — click or drag and drop"
