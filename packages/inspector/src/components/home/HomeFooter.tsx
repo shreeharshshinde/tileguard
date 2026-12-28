@@ -13,6 +13,7 @@ export function HomeFooter(): JSX.Element {
         <div className="flex items-center gap-3">
           <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-black ring-1 ring-white/10 shadow-[inset_0_1px_0px_rgba(255,255,255,0.1)]">
             <svg
+              aria-hidden="true"
               className="h-4 w-4 text-[var(--tg-accent)]"
               viewBox="0 0 24 24"
               fill="none"

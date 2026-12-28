@@ -210,6 +210,7 @@ function _AboutRail(): JSX.Element {
       <div className="mb-3 flex items-center gap-3">
         <div className="flex h-8 w-8 items-center justify-center rounded bg-[var(--tg-bg-primary)] ring-1 ring-[var(--tg-border)] text-[var(--tg-accent)]">
           <svg
+            aria-hidden="true"
             className="h-5 w-5"
             viewBox="0 0 24 24"
             fill="none"
@@ -364,6 +365,7 @@ function AnimatedTerminal() {
           {/* Centered title with icon */}
           <div className="flex-1 flex items-center justify-center gap-2">
             <svg
+              aria-hidden="true"
               className="h-3.5 w-3.5 text-[var(--tg-accent)] opacity-70"
               viewBox="0 0 24 24"
               fill="none"
@@ -582,6 +584,7 @@ export function HomePage({
           <div className="flex items-center gap-3">
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-black ring-1 ring-white/10 shadow-[inset_0_1px_0px_rgba(255,255,255,0.1)]">
               <svg
+                aria-hidden="true"
                 className="h-4 w-4 text-[var(--tg-accent)]"
                 viewBox="0 0 24 24"
                 fill="none"
