@@ -75,10 +75,8 @@ jobs:
         with:
           python-version: "3.11"
 
-      # TODO: pin pytest to an exact version (ideally a hash-locked
-      # requirements file) to remove the last unpinned network install.
       - name: Install test runner
-        run: python -m pip install pytest
+        run: python -m pip install -r legacy/python/requirements.txt
 
       - name: Run legacy unit tests
         run: python -m pytest legacy/python/tests -v

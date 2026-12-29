@@ -9,6 +9,15 @@ const ALLOWED = {
   '@tileguard/reporters': ['@tileguard/core'],
   '@tileguard/tile-rules': ['@tileguard/core', '@tileguard/shared'],
   '@tileguard/style-rules': ['@tileguard/core', '@tileguard/shared'],
+  '@tileguard/analysis': ['@tileguard/core'],
+  // inspector is a private browser app — it may depend on all published packages.
+  '@tileguard/inspector': [
+    '@tileguard/analysis',
+    '@tileguard/core',
+    '@tileguard/reporters',
+    '@tileguard/style-rules',
+    '@tileguard/tile-rules',
+  ],
   tileguard: [
     '@tileguard/core',
     '@tileguard/shared',
