@@ -64,6 +64,7 @@ jobs:
 
   docs:
     name: API documentation generation
+    needs: workspace
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
