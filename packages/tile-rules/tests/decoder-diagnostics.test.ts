@@ -247,6 +247,95 @@ describe('decodeMvt — string-table bounds validation', () => {
 });
 
 // ---------------------------------------------------------------------------
+// Unit tests: decodeMvt — ClosePath amplification (P0 security, 0.7.1)
+// ---------------------------------------------------------------------------
+
+describe('decodeMvt — ClosePath amplification rejection', () => {
+  it('throws DecodeError when ClosePath count === 0', () => {
+    // count=0: (0 << 3) | 7 = 7
+    const layer = buildLayer(
+      'poly',
+      [],
+      [],
+      [{ type: 3, geometry: [9, 0, 0, 7] }], // ClosePath with count=0
+    );
+    const tile = buildTile([layer]);
+    expect(() => decodeMvt(tile)).toThrow(DecodeError);
+    try {
+      decodeMvt(tile);
+    } catch (err) {
+      const e = err as DecodeError;
+      expect(e.diagnosticData.command).toBe(7);
+      expect(e.diagnosticData.count).toBe(0);
+      expect(e.message).toContain('ClosePath');
+    }
+  });
+
+  it('throws DecodeError when ClosePath count === 2', () => {
+    // count=2: (2 << 3) | 7 = 23
+    const layer = buildLayer(
+      'poly',
+      [],
+      [],
+      [{ type: 3, geometry: [9, 0, 0, 23] }], // ClosePath with count=2
+    );
+    const tile = buildTile([layer]);
+    expect(() => decodeMvt(tile)).toThrow(DecodeError);
+    try {
+      decodeMvt(tile);
+    } catch (err) {
+      const e = err as DecodeError;
+      expect(e.diagnosticData.command).toBe(7);
+      expect(e.diagnosticData.count).toBe(2);
+    }
+  });
+
+  it('throws DecodeError when ClosePath count is 1 000 000 (amplification payload)', () => {
+    const closePathAmplified = (1_000_000 << 3) | 7;
+    const layer = buildLayer(
+      'poly',
+      [],
+      [],
+      [
+        {
+          type: 3,
+          geometry: [
+            9, 0, 0, // MoveTo(1) → (0,0)
+            closePathAmplified,
+          ],
+        },
+      ],
+    );
+    const tile = buildTile([layer]);
+    expect(() => decodeMvt(tile)).toThrow(DecodeError);
+    try {
+      decodeMvt(tile);
+    } catch (err) {
+      const e = err as DecodeError;
+      expect(e.diagnosticData.command).toBe(7);
+      expect(e.diagnosticData.count).toBe(1_000_000);
+      expect(e.diagnosticData.layer).toBe('poly');
+    }
+  });
+
+  it('accepts ClosePath with count === 1 (spec-compliant)', () => {
+    // count=1: (1 << 3) | 7 = 15
+    // MoveTo(0,0), LineTo(10,0)(0,10), ClosePath
+    const layer = buildLayer(
+      'poly',
+      [],
+      [],
+      [{ type: 3, geometry: [9, 0, 0, 18, 20, 0, 0, 20, 15] }],
+    );
+    const tile = buildTile([layer]);
+    // Should NOT throw
+    expect(() => decodeMvt(tile)).not.toThrow();
+    const decoded = decodeMvt(tile);
+    expect(decoded.layers['poly']).toBeDefined();
+  });
+});
+
+// ---------------------------------------------------------------------------
 // Unit tests: decodeMvt — truncated data
 // ---------------------------------------------------------------------------
 
@@ -328,6 +417,39 @@ describe('Engine — decoder diagnostic integration', () => {
     // not a DecodeError, so it should remain artifact/load-failed
     expect(diag.ruleId).toBe('artifact/load-failed');
     expect(diag.data).toBeUndefined();
+  });
+
+  it('emits artifact/decode-failed for ClosePath amplification (count > 1)', async () => {
+    // ClosePath with count=1000000: (1000000 << 3) | 7 = 8000007
+    // This would allocate 1 000 000 point objects from zero input bytes without the guard.
+    const closePathAmplified = (1_000_000 << 3) | 7;
+    const layer = buildLayer(
+      'polygons',
+      [],
+      [],
+      [
+        {
+          type: 3,
+          geometry: [
+            9, 0, 0, // MoveTo(1) → (0,0)
+            18, 10, 0, 0, 10, // LineTo(2) → (10,0), (10,10)
+            closePathAmplified, // ClosePath with count=1000000 — MUST be rejected
+          ],
+        },
+      ],
+    );
+    const tile = buildTile([layer]);
+    const path = await writePbf(tile);
+
+    const engine = createEngine({ plugins: [tilePlugin] });
+    const result = await engine.run([path]);
+
+    expect(result.summary.pass).toBe(false);
+    const diag = result.diagnostics[0]!;
+    expect(diag.ruleId).toBe('artifact/decode-failed');
+    expect(diag.data).toBeDefined();
+    expect(diag.data!.command).toBe(7);
+    expect(diag.data!.count).toBe(1_000_000);
   });
 
   it('diagnostics are JSON-serializable', async () => {
