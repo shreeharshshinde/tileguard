@@ -52,15 +52,16 @@ import { getFeatureParts } from './types.js';
 export interface GeometryIssue {
   /** Machine-readable issue code used by rules to populate `Diagnostic.data`. */
   readonly code:
-    | 'OUT_OF_RANGE'
-    | 'DEGENERATE_LINE'
-    | 'DEGENERATE_POLYGON'
-    | 'UNCLOSED_RING'
-    | 'ZERO_AREA_RING'
-    | 'SELF_INTERSECTION'
-    | 'WRONG_WINDING'
-    | 'HOLE_OUTSIDE_SHELL'
-    | 'EMPTY_GEOMETRY';
+  | 'OUT_OF_RANGE'
+  | 'DEGENERATE_LINE'
+  | 'DEGENERATE_POLYGON'
+  | 'UNCLOSED_RING'
+  | 'ZERO_AREA_RING'
+  | 'SELF_INTERSECTION'
+  | 'WRONG_WINDING'
+  | 'HOLE_OUTSIDE_SHELL'
+  | 'EMPTY_GEOMETRY'
+  | 'DUPLICATE_VERTICES';
 
   /** Human-readable description suitable for inclusion in a diagnostic message. */
   readonly message: string;
@@ -374,11 +375,11 @@ export function groupRingsIntoPolygons(
 
   let current:
     | {
-        outerIndex: number;
-        outer: readonly Point[];
-        holeIndices: number[];
-        holes: (readonly Point[])[];
-      }
+      outerIndex: number;
+      outer: readonly Point[];
+      holeIndices: number[];
+      holes: (readonly Point[])[];
+    }
     | undefined;
 
   for (let i = 0; i < parts.length; i += 1) {
@@ -855,6 +856,59 @@ export function segmentsIntersect(
   return false;
 }
 
+/**
+   * Finds consecutive duplicate vertices in a feature's geometry.
+   *
+   * A duplicate vertex occurs when two or more non-adjacent positions in a ring
+   * share identical integer-grid coordinates — a common artefact of aggressive
+   * floating-point quantization during tile compilation. Unlike a zero-area ring
+   * (where the entire ring collapses), a duplicate vertex collapses only a single
+   * segment to zero length, producing a spike or a redundant point that can
+   * confuse downstream geometry processing.
+   *
+   * The mandatory start-equals-end closing pair of closed rings (Polygon rings
+   * and closed LineStrings) is excluded and never reported as a duplicate.
+   *
+   * Only applies to Point, LineString, and Polygon features. Returns an empty
+   * array for features with no duplicate vertices.
+   *
+   * @param feature - The decoded vector tile feature to inspect.
+   * @returns An array of {@link GeometryIssue} objects, one per duplicate vertex
+   *          found, each carrying `partIndex` (ring index) and `pointIndex`
+   *          (index of the duplicate occurrence within that ring).
+   *
+   * @example
+   * ```ts
+   * const issues = findDuplicateVertices(feature);
+   * // issues[0] → { code: 'DUPLICATE_VERTICES', partIndex: 0, pointIndex: 2 }
+   *
+
+   */
+export function findDuplicateVertices(feature: VectorTileFeature): GeometryIssue[] {
+  const issues: GeometryIssue[] = [];
+  const parts = getFeatureParts(feature);
+
+  for (let partIndex = 0; partIndex < parts.length; partIndex += 1) {
+    const points = parts[partIndex]!;
+    const closed = isRingClosed(points);
+
+    const duplicates = collectDuplicateVertices(points, closed);
+    for (const key of duplicates) {
+      const pointIndex = points.findIndex((p) => `${p.x},${p.y}` === key);
+      issues.push({
+        code: 'DUPLICATE_VERTICES',
+        message: `Duplicate vertex found at ${key}.`,
+        partIndex,
+        pointIndex,
+      });
+    }
+  }
+
+  return issues;
+
+}
+
+
 // ─── Private helpers ──────────────────────────────────────────────────────────
 
 /**
@@ -896,6 +950,28 @@ function collectDuplicateVertices(
   }
 
   return duplicates;
+}
+
+/**
+ * Returns `true` if a ring is closed — i.e. the first and last vertex are
+ * identical in both `x` and `y`.
+ *
+ * In MVT, Polygon rings are always closed by a ClosePath command, so their
+ * first vertex equals their last. This helper distinguishes that mandatory
+ * structural closure from genuine duplicate vertices caused by floating-point
+ * quantization during tile compilation.
+ *
+ * A ring with fewer than 2 points cannot be closed and always returns `false`.
+ *
+ * @param points - The full vertex list of a single ring, including the closing
+ *                 vertex if present.
+ * @returns `true` when `points[0]` and `points[last]` share identical coordinates.
+ */
+function isRingClosed(points: readonly Point[]): boolean {
+  if (points.length < 2) return false;
+  const first = points[0]!;
+  const last = points[points.length - 1]!;
+  return first.x === last.x && first.y === last.y;
 }
 
 /**
