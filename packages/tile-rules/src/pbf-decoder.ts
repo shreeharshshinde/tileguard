@@ -459,10 +459,15 @@ function decodeGeometry(
         current.push({ x, y });
       }
     } else if (command === 7) {
-      for (let commandIndex = 0; commandIndex < count; commandIndex += 1) {
-        const first = current[0];
-        if (first !== undefined) current.push({ ...first });
+      if (count !== 1) {
+        throw new DecodeError(
+          `ClosePath command (7) must have count 1, got ${count}`,
+          contextData(ctx, { command: 7, count }),
+          contextLocation(ctx),
+        );
       }
+      const first = current[0];
+      if (first !== undefined) current.push({ ...first });
     } else {
       throw new DecodeError(
         `Unsupported geometry command ${command}`,

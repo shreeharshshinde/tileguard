@@ -66,6 +66,12 @@ export interface DecodeDiagnosticData {
 
   /** The actual length of the string table. */
   readonly tableLength?: number;
+
+  /** Geometry command ID (for geometry command errors, e.g. ClosePath = 7). */
+  readonly command?: number;
+
+  /** Geometry command count field (for amplification guard errors). */
+  readonly count?: number;
 }
 
 // ---------------------------------------------------------------------------
