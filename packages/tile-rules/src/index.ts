@@ -63,6 +63,7 @@ import type { Plugin, Rule } from '@tileguard/core';
 import { tileProvider } from './provider.js';
 import { coordinateRangeRule } from './rules/coordinate-range.js';
 import { degenerateGeometryRule } from './rules/degenerate-geometry.js';
+import { duplicateVertexRule } from './rules/duplicate-vertex.js';
 import { featureCountRule } from './rules/feature-count.js';
 import { holeContainmentRule } from './rules/hole-containment.js';
 import { layerFeatureCountRule } from './rules/layer-feature-count.js';
@@ -86,6 +87,7 @@ export {
   detectWindingConvention,
   findCoordinateRangeIssues,
   findDegenerateGeometryIssues,
+  findDuplicateVertices,
   findHoleContainmentIssues,
   findSelfIntersectionIssues,
   findUnclosedRingIssues,
@@ -104,6 +106,7 @@ export type { CoordinateRangeOptions } from './rules/coordinate-range.js';
 // ── Rules ─────────────────────────────────────────────────────────────────
 export { coordinateRangeRule } from './rules/coordinate-range.js';
 export { degenerateGeometryRule } from './rules/degenerate-geometry.js';
+export { duplicateVertexRule } from './rules/duplicate-vertex.js';
 export type { FeatureCountOptions } from './rules/feature-count.js';
 export { featureCountRule } from './rules/feature-count.js';
 export { holeContainmentRule } from './rules/hole-containment.js';
@@ -169,6 +172,7 @@ export const tileRules: readonly Rule[] = [
   degenerateGeometryRule,
   unclosedRingRule,
   zeroAreaRingRule,
+  duplicateVertexRule,
   windingOrderRule,
   holeContainmentRule,
   selfIntersectionRule,
